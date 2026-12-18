@@ -308,33 +308,6 @@
                                     </div>
 
 
-                                    <!-- REMEMBER ME -->
-
-                                    <div class="d-flex justify-content-between mb-4">
-
-                                        <div class="form-check">
-
-                                            <input class="form-check-input"
-                                                type="checkbox"
-                                                name="remember"
-                                                value="1">
-
-                                            <label class="form-check-label">
-                                                Ingat saya
-                                            </label>
-
-                                        </div>
-
-                                        <a href="forgot_password.html"
-                                            class="text-decoration-none">
-
-                                            Lupa Password?
-
-                                        </a>
-
-                                    </div>
-
-
                                     <!-- BUTTON LOGIN -->
 
                                     <button type="submit"
@@ -353,7 +326,7 @@
                                         <p>
                                             Belum memiliki akun?
 
-                                            <a href="register.php"
+                                            <a href="<?= BASEURL; ?>/register/index"
                                                 class="text-decoration-none fw-bold">
 
                                                 Registrasi Sekarang
@@ -407,9 +380,9 @@
 
                 <h5>Menu</h5>
 
-                <p><a href="#" class="text-white text-decoration-none">Beranda</a></p>
-                <p><a href="#kursus" class="text-white text-decoration-none">Kursus</a></p>
-                <p><a href="#tentang" class="text-white text-decoration-none">Tentang Kami</a></p>
+                <p><a href="<?= BASEURL; ?>#" class="text-white text-decoration-none">Beranda</a></p>
+                <p><a href="<?= BASEURL; ?>#kursus" class="text-white text-decoration-none">Kursus</a></p>
+                <p><a href="<?= BASEURL; ?>#tentang" class="text-white text-decoration-none">Tentang Kami</a></p>
 
             </div>
 

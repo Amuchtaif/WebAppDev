@@ -9,6 +9,7 @@ class Home extends Controller {
     {
         $data['kategori'] = $this->model('Kategori_model')->getKategori();
         $data['kursus'] = $this->model('Kursus_model')->getKursus();
+        $data['kursus_list'] = $this->model('Jelajahi_model')->getJelajahiKursus();
         $this->view('home/index', $data);
     }
 }

@@ -244,56 +244,7 @@
                                 </p>
 
 
-                                <form action="proses_register.php" method="POST">
-
-                                    <!-- NAMA -->
-
-                                    <div class="mb-3">
-
-                                        <label class="form-label">
-                                            Nama Lengkap
-                                        </label>
-
-                                        <input type="text"
-                                            name="nama"
-                                            class="form-control"
-                                            placeholder="Masukkan nama lengkap"
-                                            required>
-
-                                    </div>
-
-
-                                    <!-- NIM -->
-
-                                    <div class="mb-3">
-
-                                        <label class="form-label">
-                                            NIM / Nomor Identitas
-                                        </label>
-
-                                        <input type="text"
-                                            name="nim"
-                                            class="form-control"
-                                            placeholder="Masukkan NIM">
-
-                                    </div>
-
-
-                                    <!-- EMAIL -->
-
-                                    <div class="mb-3">
-
-                                        <label class="form-label">
-                                            Email
-                                        </label>
-
-                                        <input type="email"
-                                            name="email"
-                                            class="form-control"
-                                            placeholder="nama@email.com"
-                                            required>
-
-                                    </div>
+                                <form action="<?= BASEURL; ?>/register/daftar" method="POST">
 
 
                                     <!-- USERNAME -->
@@ -377,27 +328,6 @@
                                     </div>
 
 
-                                    <!-- SYARAT -->
-
-                                    <div class="form-check mb-3">
-
-                                        <input class="form-check-input"
-                                            type="checkbox"
-                                            name="persetujuan"
-                                            value="1"
-                                            required>
-
-                                        <label class="form-check-label">
-
-                                            Saya menyetujui
-                                            <a href="#">syarat dan ketentuan</a>
-                                            yang berlaku.
-
-                                        </label>
-
-                                    </div>
-
-
                                     <!-- BUTTON -->
 
                                     <button type="submit"
@@ -414,7 +344,7 @@
                                         <p>
                                             Sudah memiliki akun?
 
-                                            <a href="login.php"
+                                            <a href="<?= BASEURL; ?>/login/index"
                                                 class="text-decoration-none fw-bold">
 
                                                 Login di sini
@@ -467,9 +397,9 @@
 
                 <h5>Menu</h5>
 
-                <p><a href="#" class="text-white text-decoration-none">Beranda</a></p>
-                <p><a href="#kursus" class="text-white text-decoration-none">Kursus</a></p>
-                <p><a href="#tentang" class="text-white text-decoration-none">Tentang Kami</a></p>
+                <p><a href="<?= BASEURL; ?>#" class="text-white text-decoration-none">Beranda</a></p>
+                <p><a href="<?= BASEURL; ?>#kursus" class="text-white text-decoration-none">Kursus</a></p>
+                <p><a href="<?= BASEURL; ?>#tentang" class="text-white text-decoration-none">Tentang Kami</a></p>
 
             </div>
 
@@ -498,7 +428,7 @@
     </div>
 
 
-//Footer
+
 </footer>
 
 <!-- Bootstrap JavaScript -->

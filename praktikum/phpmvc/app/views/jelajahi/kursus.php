@@ -26,7 +26,7 @@
 
     <div class="container">
 
-        <a class="navbar-brand fw-bold" href="mahasiswa.php">
+        <a class="navbar-brand fw-bold" href="#">
             <i class="bi bi-mortarboard-fill me-2"></i>
             EduLMS
         </a>
@@ -376,7 +376,7 @@
                                 <?php elseif (!$user_id): ?>
 
 
-                                    <a href="login.php"
+                                    <a href="<?= BASEURL; ?>/login/index"
                                        class="btn btn-primary w-100">
 
                                         Login untuk Mendaftar

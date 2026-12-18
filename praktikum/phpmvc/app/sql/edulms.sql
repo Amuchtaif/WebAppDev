@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3307
--- Generation Time: Nov 27, 2026 at 01:28 PM
--- Server version: 11.4.14-MariaDB
--- PHP Version: 8.5.13
+-- Generation Time: Dec 18, 2026 at 03:35 AM
+-- Server version: 11.4.9-MariaDB
+-- PHP Version: 8.3.28
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -20,6 +20,38 @@ SET time_zone = "+00:00";
 --
 -- Database: `edulms`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `admin`
+--
+
+DROP TABLE IF EXISTS `admin`;
+CREATE TABLE IF NOT EXISTS `admin` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `user_id` int(11) NOT NULL,
+  `jabatan` varchar(100) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `user_id` (`user_id`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `dosen`
+--
+
+DROP TABLE IF EXISTS `dosen`;
+CREATE TABLE IF NOT EXISTS `dosen` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `user_id` int(11) NOT NULL,
+  `nidn` varchar(20) NOT NULL,
+  `keahlian` varchar(100) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `user_id` (`user_id`),
+  UNIQUE KEY `nidn` (`nidn`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -81,6 +113,32 @@ INSERT INTO `kursus` (`id`, `kategori_id`, `dosen_id`, `judul`, `deskripsi`, `ga
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `mahasiswa`
+--
+
+DROP TABLE IF EXISTS `mahasiswa`;
+CREATE TABLE IF NOT EXISTS `mahasiswa` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `user_id` int(11) NOT NULL,
+  `nim` varchar(20) DEFAULT NULL,
+  `program_studi` varchar(100) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `user_id` (`user_id`),
+  UNIQUE KEY `nim` (`nim`)
+) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `mahasiswa`
+--
+
+INSERT INTO `mahasiswa` (`id`, `user_id`, `nim`, `program_studi`) VALUES
+(1, 1, '123', NULL),
+(2, 5, NULL, NULL),
+(3, 6, NULL, NULL);
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `pendaftaran`
 --
 
@@ -99,6 +157,32 @@ CREATE TABLE IF NOT EXISTS `pendaftaran` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `tugas`
+--
+
+DROP TABLE IF EXISTS `tugas`;
+CREATE TABLE IF NOT EXISTS `tugas` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `kursus_id` int(11) NOT NULL,
+  `judul` varchar(150) NOT NULL,
+  `deskripsi` text DEFAULT NULL,
+  `deadline` datetime DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `kursus_id` (`kursus_id`)
+) ENGINE=MyISAM AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `tugas`
+--
+
+INSERT INTO `tugas` (`id`, `kursus_id`, `judul`, `deskripsi`, `deadline`, `created_at`) VALUES
+(1, 1, 'Test', 'Test', NULL, '2026-12-17 13:53:15'),
+(2, 2, 'Tes kedua', 'Tes tugas', NULL, '2026-12-17 13:54:25');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `ulasan`
 --
 
@@ -113,7 +197,7 @@ CREATE TABLE IF NOT EXISTS `ulasan` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `user_id` (`user_id`,`kursus_id`),
   KEY `kursus_id` (`kursus_id`)
-) ;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -124,8 +208,8 @@ CREATE TABLE IF NOT EXISTS `ulasan` (
 DROP TABLE IF EXISTS `users`;
 CREATE TABLE IF NOT EXISTS `users` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `nama` varchar(100) NOT NULL,
-  `email` varchar(100) NOT NULL,
+  `nama` varchar(100) DEFAULT NULL,
+  `email` varchar(100) DEFAULT NULL,
   `username` varchar(50) NOT NULL,
   `password` varchar(255) NOT NULL,
   `role` enum('admin','dosen','mahasiswa') NOT NULL,
@@ -134,7 +218,45 @@ CREATE TABLE IF NOT EXISTS `users` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `email` (`email`),
   UNIQUE KEY `username` (`username`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `users`
+--
+
+INSERT INTO `users` (`id`, `nama`, `email`, `username`, `password`, `role`, `status`, `created_at`) VALUES
+(1, 'test', 'test@email.com', 'lukman', '$2y$10$0Mz2m6G2VJz2ooRtJe6LR.WKsNs58h/sxnUJZ4V6CHuE22tAODuJa', 'mahasiswa', 'aktif', '2026-12-17 12:51:16'),
+(6, NULL, NULL, 'lukman123', '$2y$10$VAZJfIf1KtiEeuHXXdt2I.Jkq7I3K6rYJqJwchvOfrcrHzE/jo8Su', 'mahasiswa', 'aktif', '2026-12-18 03:05:42'),
+(5, NULL, NULL, 'zee', '$2y$10$QVDZlCiSFTmfOLEIUC1QXO0Sf3R8S7fjCluC5HvyifmeiVEUA7S76', 'mahasiswa', 'aktif', '2026-12-17 13:26:22');
+
+-- --------------------------------------------------------
+
+--
+-- Stand-in structure for view `view_detail_kursus`
+-- (See below for the actual view)
+--
+DROP VIEW IF EXISTS `view_detail_kursus`;
+CREATE TABLE IF NOT EXISTS `view_detail_kursus` (
+`id` int(11)
+,`judul` varchar(150)
+,`deskripsi` text
+,`gambar` varchar(255)
+,`status` enum('draft','aktif','nonaktif')
+,`nama_kategori` varchar(100)
+,`nama_dosen` varchar(100)
+,`jumlah_peserta` bigint(21)
+,`rating` decimal(7,4)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `view_detail_kursus`
+--
+DROP TABLE IF EXISTS `view_detail_kursus`;
+
+DROP VIEW IF EXISTS `view_detail_kursus`;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `view_detail_kursus`  AS SELECT `k`.`id` AS `id`, `k`.`judul` AS `judul`, `k`.`deskripsi` AS `deskripsi`, `k`.`gambar` AS `gambar`, `k`.`status` AS `status`, `kat`.`nama_kategori` AS `nama_kategori`, `u`.`nama` AS `nama_dosen`, (select count(0) from `pendaftaran` `p` where `p`.`kursus_id` = `k`.`id` and `p`.`status` = 'aktif') AS `jumlah_peserta`, (select coalesce(avg(`ul`.`rating`),0) from `ulasan` `ul` where `ul`.`kursus_id` = `k`.`id`) AS `rating` FROM ((`kursus` `k` join `kategori` `kat` on(`k`.`kategori_id` = `kat`.`id`)) left join `users` `u` on(`k`.`dosen_id` = `u`.`id`)) WHERE `k`.`status` = 'aktif' AND `kat`.`status` = 'aktif' ;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
