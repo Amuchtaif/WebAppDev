@@ -126,7 +126,7 @@
 
     <div class="container">
 
-        <a class="navbar-brand" href="#">
+        <a class="navbar-brand" href="<?= BASEURL; ?>">
             <i class="bi bi-mortarboard-fill"></i> EduLMS
         </a>
 
@@ -201,7 +201,7 @@
                     Jelajahi Kursus
                 </a>
 
-                <a href="<?= BASEURL; ?>/register.php" class="btn btn-outline-light btn-lg mt-3">
+                <a href="<?= BASEURL; ?>/register/index" class="btn btn-outline-light btn-lg mt-3">
                     Mulai Belajar
                 </a>
 
@@ -310,7 +310,7 @@
 
                                 <hr>
 
-                                <a href="<?= BASEURL; ?>/detail_kursus.php?id=<?= (int)$item['id'] ?>"
+                                <a href="<?= BASEURL; ?>/detail_kursus/index/<?= $item['id'] ?>"
                                     class="btn btn-primary w-100">
                                     Lihat Kursus
                                 </a>
@@ -445,7 +445,7 @@
             Bergabunglah dan tingkatkan kemampuan Anda bersama kami.
         </p>
 
-        <a href="<?= BASEURL; ?>/register.php" class="btn btn-light btn-lg mt-3">
+        <a href="<?= BASEURL; ?>/register/index" class="btn btn-light btn-lg mt-3">
             Daftar Sekarang
         </a>
 

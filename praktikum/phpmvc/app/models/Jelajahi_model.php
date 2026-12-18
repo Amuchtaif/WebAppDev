@@ -28,7 +28,7 @@ class Jelajahi_model {
         $sql = "SELECT
 
                     k.id,
-                    k.kode,
+                    
                     k.judul,
                     k.deskripsi,
                     k.gambar,
